@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "TalkWeather Image Upload Helper",
+  "version": "0.1.0",
+  "description": "Keeps TalkWeather image uploads working by inserting images into posts when the normal upload fails.",
+  "host_permissions": [
+    "*://talkweather.com/*",
+    "*://www.talkweather.com/*",
+    "https://api.postimage.org/*",
+    "https://catbox.moe/*",
+    "https://0x0.st/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://talkweather.com/*", "*://www.talkweather.com/*"],
+      "js": ["content.js"],
+      "css": ["toast.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["*://talkweather.com/*", "*://www.talkweather.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "TalkWeather Image Upload Helper"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
